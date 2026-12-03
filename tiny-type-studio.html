@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Tiny Type Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Archivo+Black&family=Barlow:wght@400;500;600&family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #e8e8e3;
+        --bg-dot: #d4d4cc;
+        --panel: #ffffff;
+        --panel-alt: #0a0a0a;
+        --ink: #0a0a0a;
+        --ink-soft: #4a4a44;
+        --ink-on-dark: #ffffff;
+        --line: #0a0a0a;
+        --line-soft: #e2e2da;
+        --accent: #ff4d00;
+        --accent-hover: #e04300;
+        --accent-ink: #ffffff;
+        --lime: #d9ff3d;
+        --lime-ink: #0a0a0a;
+        --chip: #f2f2ec;
+        --chip-hover: #e9e9df;
+        --code-bg: #0a0a0a;
+        --code-ink: #f5f5f0;
+        --code-accent: #d9ff3d;
+        --shadow: 6px 6px 0 #0a0a0a;
+        --shadow-sm: 4px 4px 0 #0a0a0a;
+        --shadow-btn: 3px 3px 0 #0a0a0a;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0a0a;
+          --bg-dot: #1e1e1e;
+          --panel: #161616;
+          --panel-alt: #ffffff;
+          --ink: #ffffff;
+          --ink-soft: #a8a8a0;
+          --ink-on-dark: #0a0a0a;
+          --line: #ffffff;
+          --line-soft: #2c2c2c;
+          --accent: #ff5c1a;
+          --accent-hover: #ff6f36;
+          --accent-ink: #0a0a0a;
+          --lime: #d9ff3d;
+          --lime-ink: #0a0a0a;
+          --chip: #222222;
+          --chip-hover: #2b2b2b;
+          --code-bg: #000000;
+          --code-ink: #f5f5f0;
+          --code-accent: #d9ff3d;
+          --shadow: 6px 6px 0 rgba(255,255,255,0.9);
+          --shadow-sm: 4px 4px 0 rgba(255,255,255,0.9);
+          --shadow-btn: 3px 3px 0 rgba(255,255,255,0.9);
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+        background-size: 22px 22px;
+        color: var(--ink);
+        font-family: "Space Grotesk", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, select, input[type="text"] { min-height: 2.75rem; }
+      button { font: inherit; cursor: pointer; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 20px 64px; }
+
+      /* ---------- Hero / Intro ---------- */
+      .intro {
+        background: var(--panel-alt);
+        color: var(--ink-on-dark);
+        border: 2px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: clamp(22px, 4vw, 36px);
+        margin: 0 0 22px;
+        display: block;
+        position: relative;
+        overflow: hidden;
+      }
+      .intro::after {
+        content: "Aa";
+        position: absolute; right: 18px; top: 50%; transform: translateY(-50%) rotate(-6deg);
+        font-family: "Archivo Black", sans-serif;
+        font-size: clamp(5rem, 12vw, 9rem); line-height: 1;
+        color: var(--lime);
+        opacity: 0.95;
+        pointer-events: none;
+      }
+      @media (max-width: 640px) { .intro::after { display: none; } }
+      .intro-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--lime); color: var(--lime-ink);
+        border: 2px solid var(--lime-ink);
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+        padding: 6px 10px; border-radius: 999px; margin-bottom: 16px;
+      }
+      .intro-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+      .intro h1 {
+        font-family: "Archivo Black", "Archivo", sans-serif;
+        font-size: clamp(2.1rem, 5.5vw, 3.9rem); line-height: 0.92; margin: 0; font-weight: 900;
+        letter-spacing: -0.03em; text-transform: uppercase; max-width: 10ch; position: relative; z-index: 1;
+      }
+      .intro h1 .amp {
+        color: var(--lime-ink); background: var(--lime);
+        padding: 0 0.14em; display: inline-block; transform: rotate(-1.5deg);
+        border: 2px solid var(--lime-ink); border-radius: 6px;
+      }
+      .intro p { margin: 14px 0 0; color: var(--ink-on-dark); opacity: 0.82; font-size: 1.02rem; line-height: 1.55; max-width: 52ch; position: relative; z-index: 1; font-weight: 500; }
+
+      .layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 22px; align-items: start; }
+      @media (max-width: 940px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+      /* ---------- Controls ---------- */
+      .controls {
+        background: var(--panel);
+        border: 2px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 20px;
+        position: sticky; top: 16px;
+      }
+      @media (max-width: 940px) { .controls { position: static; } }
+      .group { margin-bottom: 24px; padding-bottom: 22px; border-bottom: 2px solid var(--line-soft); }
+      .group:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+      .group > h2 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--ink);
+        margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      }
+      .group > h2 .val {
+        color: var(--lime-ink); background: var(--lime); border: 1.5px solid var(--line);
+        letter-spacing: 0.02em; text-transform: none; font-size: 0.78rem; font-weight: 700;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+      }
+
+      .pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .pair-btn {
+        background: var(--chip); border: 2px solid var(--line-soft); border-radius: 12px;
+        padding: 12px 12px 10px; text-align: left; color: var(--ink);
+        display: flex; flex-direction: column; gap: 4px; min-height: 4.4rem;
+        transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      }
+      .pair-btn:hover { background: var(--chip-hover); border-color: var(--line); transform: translate(-1px, -1px); }
+      .pair-btn .aa { font-size: 1.65rem; line-height: 1; font-weight: 700; }
+      .pair-btn .nm { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+      .pair-btn[aria-pressed="true"] { border-color: var(--line); background: var(--panel-alt); color: var(--ink-on-dark); box-shadow: var(--shadow-btn); }
+      .pair-btn[aria-pressed="true"] .nm { color: var(--lime); }
+
+      label.f-label { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin: 14px 0 6px; color: var(--ink); }
+      label.f-label:first-of-type { margin-top: 0; }
+      select, input[type="text"] {
+        width: 100%; font: inherit; font-size: 0.95rem; font-weight: 500; color: var(--ink);
+        background: var(--panel); border: 2px solid var(--line); border-radius: 10px; padding: 9px 12px;
+      }
+      select:hover, input[type="text"]:hover { background: var(--chip); }
+      select:focus-visible, input[type="text"]:focus-visible, button:focus-visible, input[type="range"]:focus-visible {
+        outline: 3px solid var(--accent); outline-offset: 2px;
+      }
+      input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 2.25rem; margin: 0; cursor: pointer; }
+
+      .ratio-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+      .chip-btn {
+        background: var(--chip); border: 2px solid var(--line-soft); color: var(--ink);
+        border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; font-weight: 700; min-height: 2.5rem;
+      }
+      .chip-btn:hover { border-color: var(--line); }
+      .chip-btn[aria-pressed="true"] { border-color: var(--line); background: var(--ink); color: var(--bg); }
+      @media (prefers-color-scheme: dark) { .chip-btn[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); } }
+
+      .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .btn {
+        border-radius: 999px; border: 2px solid var(--line); background: var(--panel); color: var(--ink);
+        padding: 11px 18px; font-weight: 700; font-size: 0.92rem; min-height: 2.9rem;
+        letter-spacing: 0.01em;
+      }
+      .btn:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-btn); }
+      .btn.primary { background: var(--accent); border-color: var(--line); color: var(--accent-ink); flex: 1; box-shadow: var(--shadow-btn); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.86rem; }
+      @media (prefers-color-scheme: dark) { .btn.primary { color: #0a0a0a; } }
+      .btn.primary:hover { background: var(--accent-hover); }
+      .btn:active { transform: translate(2px, 2px); box-shadow: none; }
+
+      /* ---------- Stage ---------- */
+      .stage { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+      .sheet {
+        background: var(--panel); border: 2px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); padding: clamp(22px, 4vw, 44px);
+        overflow: hidden;
+      }
+      .sheet .rule { border: 0; border-top: 2px solid var(--line); margin: 28px 0; }
+      .tag {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+        color: var(--lime-ink); background: var(--lime); border: 1.5px solid var(--line);
+        display: inline-block; margin-bottom: 12px; padding: 4px 9px; border-radius: 999px;
+      }
+      .pv-display, .pv-h1, .pv-h2, .pv-h3 { margin: 0; }
+      .pv-body { margin: 0; max-width: 62ch; }
+      .pv-small, .pv-caption { margin: 0; color: var(--ink-soft); }
+      .glyphs { display: flex; gap: clamp(16px, 4vw, 40px); align-items: flex-end; flex-wrap: wrap; }
+      .glyph-big { line-height: 0.9; margin: 0; color: var(--accent); }
+      .glyph-alpha { margin: 0; word-break: break-all; max-width: 34ch; }
+
+      /* ---------- Scale table ---------- */
+      .scale-card, .css-card {
+        background: var(--panel); border: 2px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); padding: 20px;
+      }
+      .css-card { background: var(--panel-alt); color: var(--ink-on-dark); }
+      .scale-card h2, .css-card h2 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase;
+        color: var(--ink); margin: 0 0 6px; display: flex; align-items: center; gap: 8px;
+      }
+      .css-card h2 { color: var(--ink-on-dark); }
+      .scale-card h2::before, .css-card h2::before { content: ""; width: 10px; height: 10px; background: var(--accent); border: 2px solid var(--line); border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+      .css-card h2::before { border-color: var(--ink-on-dark); background: var(--lime); }
+      .scale-card .hint, .css-card .hint { font-size: 0.88rem; color: var(--ink-soft); margin: 0 0 12px; font-weight: 500; }
+      .css-card .hint { color: var(--ink-on-dark); opacity: 0.75; }
+      .scale-row {
+        display: grid; grid-template-columns: 96px 1fr auto; gap: 12px; align-items: baseline;
+        width: 100%; text-align: left; background: none; border: 0; border-top: 2px solid var(--line-soft);
+        padding: 12px 8px; color: var(--ink); min-height: 3rem; border-radius: 6px;
+      }
+      .scale-row:hover { background: var(--chip); }
+      .scale-row .s-name { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+      .scale-row .s-sample { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+      .scale-row .s-size { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.75rem; font-weight: 700; color: var(--ink); background: var(--lime); border: 1.5px solid var(--line); padding: 3px 7px; border-radius: 999px; white-space: nowrap; }
+      @media (max-width: 560px) {
+        .scale-row { grid-template-columns: 78px 1fr; }
+        .scale-row .s-size { grid-column: 2; justify-self: start; }
+      }
+
+      .css-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .css-card .btn.primary { box-shadow: 3px 3px 0 var(--ink-on-dark); border-color: var(--ink-on-dark); }
+      pre.css-out {
+        background: var(--code-bg); color: var(--code-ink); border: 2px solid var(--line-soft); border-radius: 12px;
+        padding: 18px; overflow-x: auto; font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.8rem; line-height: 1.6; margin: 12px 0 0; white-space: pre;
+      }
+      @media (prefers-color-scheme: light) { pre.css-out { border-color: #2a2a2a; } }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+        background: var(--ink); color: var(--bg); border: 2px solid var(--line); box-shadow: var(--shadow-sm);
+        padding: 11px 20px; border-radius: 999px;
+        font-size: 0.9rem; font-weight: 700; opacity: 0; pointer-events: none;
+        transition: opacity 0.18s ease, transform 0.18s ease; z-index: 50;
+      }
+      @media (prefers-color-scheme: dark) { .toast { background: var(--lime); color: var(--lime-ink); } }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+      @media (prefers-reduced-motion: reduce) { .toast { transition: none; } .btn:active, .btn:hover, .pair-btn:hover { transform: none; } .intro h1 .amp { transform: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="intro">
+        <span class="intro-badge">Type Tool — For Designers</span>
+        <h1>Set type that <span class="amp">scales</span>.</h1>
+        <p>Pick a font pairing, dial in a base size and ratio, and get a complete type scale with ready-to-paste CSS.</p>
+      </div>
+
+      <div class="layout">
+        <!-- ================= Controls ================= -->
+        <aside class="controls" aria-label="Type settings">
+          <div class="group">
+            <h2>Font pairing</h2>
+            <div class="pair-grid" id="pairGrid"></div>
+          </div>
+
+          <div class="group">
+            <h2>Fonts</h2>
+            <label class="f-label" for="headingFont">Heading font</label>
+            <select id="headingFont"></select>
+            <label class="f-label" for="bodyFont">Body font</label>
+            <select id="bodyFont"></select>
+            <label class="f-label" for="headingWeight">Heading weight</label>
+            <select id="headingWeight">
+              <option value="400">Regular · 400</option>
+              <option value="500">Medium · 500</option>
+              <option value="700" selected>Bold · 700</option>
+              <option value="900">Black · 900</option>
+            </select>
+          </div>
+
+          <div class="group">
+            <h2>Base size <span class="val" id="baseVal">16px</span></h2>
+            <input type="range" id="baseSize" min="13" max="22" step="0.5" value="16" aria-label="Base font size in pixels" />
+          </div>
+
+          <div class="group">
+            <h2>Scale ratio <span class="val" id="ratioVal">1.250</span></h2>
+            <div class="ratio-chips" id="ratioChips"></div>
+            <input type="range" id="ratioRange" min="1.1" max="1.8" step="0.005" value="1.25" aria-label="Type scale ratio" />
+          </div>
+
+          <div class="group">
+            <h2>Body line height <span class="val" id="lhVal">1.60</span></h2>
+            <input type="range" id="lineHeight" min="1.2" max="2" step="0.05" value="1.6" aria-label="Body line height" />
+            <h2 style="margin-top:16px;">Heading tracking <span class="val" id="trVal">-0.02em</span></h2>
+            <input type="range" id="tracking" min="-0.06" max="0.08" step="0.005" value="-0.02" aria-label="Heading letter spacing in em" />
+          </div>
+
+          <div class="group">
+            <h2>Sample text</h2>
+            <label class="f-label" for="sampleHead">Headline</label>
+            <input type="text" id="sampleHead" value="Good type is invisible" />
+            <label class="f-label" for="sampleBody">Paragraph</label>
+            <input type="text" id="sampleBody" value="Typography is what language looks like. A clear scale gives every heading, paragraph and caption a size that feels inevitable — nothing eyeballed, nothing arbitrary." />
+          </div>
+
+          <div class="group">
+            <div class="btn-row">
+              <button class="btn primary" id="copyCssBtn" type="button">Copy CSS</button>
+              <button class="btn" id="shuffleBtn" type="button">Shuffle pairing</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ================= Stage ================= -->
+        <div class="stage">
+          <section class="sheet" aria-label="Live preview">
+            <span class="tag" id="pvTagDisplay">Display</span>
+            <p class="pv-display" id="pvDisplay"></p>
+            <hr class="rule" />
+            <span class="tag">Heading 2</span>
+            <p class="pv-h2" id="pvH2"></p>
+            <hr class="rule" />
+            <span class="tag">Body</span>
+            <p class="pv-body" id="pvBody"></p>
+            <hr class="rule" />
+            <span class="tag">Small &amp; caption</span>
+            <p class="pv-small" id="pvSmall"></p>
+            <p class="pv-caption" id="pvCaption" style="margin-top:6px;"></p>
+            <hr class="rule" />
+            <span class="tag">Glyphs · heading font</span>
+            <div class="glyphs">
+              <p class="glyph-big" id="glyphBig">Aa</p>
+              <p class="glyph-alpha" id="glyphAlpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp;@#%!?—</p>
+            </div>
+          </section>
+
+          <section class="scale-card" aria-label="Type scale">
+            <h2>The scale</h2>
+            <p class="hint">Tap any row to copy that step as a CSS rule.</p>
+            <div id="scaleRows"></div>
+          </section>
+
+          <section class="css-card" aria-label="CSS export">
+            <div class="css-head">
+              <div>
+                <h2>Export</h2>
+                <p class="hint" style="margin:0;">Font import, CSS variables and utility classes for the whole scale.</p>
+              </div>
+              <button class="btn primary" id="copyCssBtn2" type="button" style="flex:0 0 auto;">Copy CSS</button>
+            </div>
+            <pre class="css-out" id="cssOut"></pre>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+
+    <script>
+      "use strict";
+
+      var FONTS = [
+        { name: "Playfair Display", stack: "'Playfair Display', Georgia, serif", gname: "Playfair+Display:ital,wght@0,700;0,900;1,700" },
+        { name: "Lora", stack: "'Lora', Georgia, serif", gname: "Lora:ital,wght@0,400;0,500;1,400" },
+        { name: "DM Serif Display", stack: "'DM Serif Display', Georgia, serif", gname: "DM+Serif+Display:ital@0;1" },
+        { name: "Archivo Black", stack: "'Archivo Black', 'Arial Black', sans-serif", gname: "Archivo+Black" },
+        { name: "Archivo", stack: "'Archivo', Helvetica, Arial, sans-serif", gname: "Archivo:wght@400;500;700" },
+        { name: "Bebas Neue", stack: "'Bebas Neue', 'Arial Narrow', sans-serif", gname: "Bebas+Neue" },
+        { name: "Barlow", stack: "'Barlow', Helvetica, Arial, sans-serif", gname: "Barlow:wght@400;500;600" },
+        { name: "Space Grotesk", stack: "'Space Grotesk', Helvetica, Arial, sans-serif", gname: "Space+Grotesk:wght@400;500;700" },
+        { name: "DM Sans", stack: "'DM Sans', Helvetica, Arial, sans-serif", gname: "DM+Sans:wght@400;500;700" },
+        { name: "IBM Plex Mono", stack: "'IBM Plex Mono', ui-monospace, monospace", gname: "IBM+Plex+Mono:wght@400;500" }
+      ];
+
+      var PAIRINGS = [
+        { name: "Editorial", heading: "Playfair Display", body: "Lora" },
+        { name: "Poster", heading: "Bebas Neue", body: "Barlow" },
+        { name: "Grotesque", heading: "Archivo Black", body: "Archivo" },
+        { name: "Friendly", heading: "DM Serif Display", body: "DM Sans" },
+        { name: "Studio", heading: "Space Grotesk", body: "DM Sans" },
+        { name: "Terminal", heading: "Space Grotesk", body: "IBM Plex Mono" }
+      ];
+
+      var RATIOS = [
+        { name: "Minor 2nd", value: 1.125 },
+        { name: "Minor 3rd", value: 1.2 },
+        { name: "Major 3rd", value: 1.25 },
+        { name: "Perfect 4th", value: 1.333 },
+        { name: "Perfect 5th", value: 1.5 },
+        { name: "Golden", value: 1.618 }
+      ];
+
+      var STEPS = [
+        { name: "Display", cls: "display", n: 5 },
+        { name: "Heading 1", cls: "h1", n: 4 },
+        { name: "Heading 2", cls: "h2", n: 3 },
+        { name: "Heading 3", cls: "h3", n: 2 },
+        { name: "Heading 4", cls: "h4", n: 1 },
+        { name: "Body", cls: "body", n: 0 },
+        { name: "Small", cls: "small", n: -1 },
+        { name: "Caption", cls: "caption", n: -2 }
+      ];
+
+      var state = {
+        pairing: 0,
+        heading: "Playfair Display",
+        body: "Lora",
+        weight: "700",
+        base: 16,
+        ratio: 1.25,
+        lh: 1.6,
+        tracking: -0.02
+      };
+
+      function $(id) { return document.getElementById(id); }
+      function fontByName(name) {
+        for (var i = 0; i < FONTS.length; i++) if (FONTS[i].name === name) return FONTS[i];
+        return FONTS[0];
+      }
+      function fmt(n, d) { return n.toFixed(d === undefined ? 1 : d); }
+      function stepPx(step) { return state.base * Math.pow(state.ratio, step.n); }
+      function slug(name) { return name.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
+
+      var toastTimer = null;
+      function toast(msg) {
+        var t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1600);
+      }
+      function copyText(text, msg) {
+        function done() { toast(msg || "Copied to clipboard"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { toast("Copy failed — select the CSS manually"); }
+          document.body.removeChild(ta);
+        }
+      }
+
+      function buildCss() {
+        var h = fontByName(state.heading), b = fontByName(state.body);
+        var families = {};
+        families[h.gname] = true; families[b.gname] = true;
+        var importUrl = "https://fonts.googleapis.com/css2?family=" +
+          Object.keys(families).join("&family=") + "&display=swap";
+        var lines = [];
+        lines.push("@import url('" + importUrl + "');");
+        lines.push("");
+        lines.push(":root {");
+        lines.push("  --font-heading: " + h.stack + ";");
+        lines.push("  --font-body: " + b.stack + ";");
+        lines.push("  --text-base: " + fmt(state.base) + "px;");
+        lines.push("  --scale-ratio: " + fmt(state.ratio, 3) + ";");
+        STEPS.forEach(function (s) {
+          lines.push("  --text-" + s.cls + ": " + fmt(stepPx(s) / 16, 3) + "rem; /* " + fmt(stepPx(s)) + "px */");
+        });
+        lines.push("}");
+        lines.push("");
+        STEPS.forEach(function (s) {
+          var isHeading = s.n >= 1;
+          var lh = isHeading ? fmt(Math.max(1.05, state.lh - 0.45), 2) : fmt(state.lh, 2);
+          lines.push(".text-" + s.cls + " {");
+          lines.push("  font-family: var(--font-" + (isHeading ? "heading" : "body") + ");");
+          lines.push("  font-size: var(--text-" + s.cls + ");");
+          if (isHeading) {
+            lines.push("  font-weight: " + state.weight + ";");
+            lines.push("  letter-spacing: " + fmt(state.tracking, 3) + "em;");
+          }
+          lines.push("  line-height: " + lh + ";");
+          lines.push("}");
+        });
+        return lines.join("\n");
+      }
+
+      function render() {
+        var h = fontByName(state.heading), b = fontByName(state.body);
+        var headText = $("sampleHead").value || "Good type is invisible";
+        var bodyText = $("sampleBody").value || "";
+
+        $("baseVal").textContent = fmt(state.base) + "px";
+        $("ratioVal").textContent = fmt(state.ratio, 3);
+        $("lhVal").textContent = fmt(state.lh, 2);
+        $("trVal").textContent = fmt(state.tracking, 3) + "em";
+
+        var byCls = {};
+        STEPS.forEach(function (s) { byCls[s.cls] = stepPx(s); });
+        var headLh = Math.max(1.05, state.lh - 0.45);
+
+        var disp = $("pvDisplay");
+        disp.textContent = headText;
+        disp.style.fontFamily = h.stack;
+        disp.style.fontWeight = state.weight;
+        disp.style.letterSpacing = state.tracking + "em";
+        disp.style.fontSize = byCls.display + "px";
+        disp.style.lineHeight = headLh;
+
+        var h2 = $("pvH2");
+        h2.textContent = headText;
+        h2.style.fontFamily = h.stack;
+        h2.style.fontWeight = state.weight;
+        h2.style.letterSpacing = state.tracking + "em";
+        h2.style.fontSize = byCls.h2 + "px";
+        h2.style.lineHeight = headLh;
+
+        var body = $("pvBody");
+        body.textContent = bodyText;
+        body.style.fontFamily = b.stack;
+        body.style.fontSize = byCls.body + "px";
+        body.style.lineHeight = state.lh;
+
+        var small = $("pvSmall");
+        small.textContent = bodyText;
+        small.style.fontFamily = b.stack;
+        small.style.fontSize = byCls.small + "px";
+        small.style.lineHeight = state.lh;
+
+        var cap = $("pvCaption");
+        cap.textContent = "Set in " + state.body + " · base " + fmt(state.base) + "px · ratio " + fmt(state.ratio, 3);
+        cap.style.fontFamily = b.stack;
+        cap.style.fontSize = byCls.caption + "px";
+        cap.style.lineHeight = state.lh;
+
+        var gb = $("glyphBig");
+        gb.style.fontFamily = h.stack;
+        gb.style.fontWeight = state.weight;
+        gb.style.fontSize = Math.min(byCls.display * 1.6, 170) + "px";
+        var ga = $("glyphAlpha");
+        ga.style.fontFamily = h.stack;
+        ga.style.fontWeight = state.weight;
+        ga.style.fontSize = byCls.h3 + "px";
+        ga.style.lineHeight = 1.35;
+
+        // Scale rows
+        var rows = $("scaleRows");
+        rows.innerHTML = "";
+        STEPS.forEach(function (s) {
+          var px = stepPx(s);
+          var isHeading = s.n >= 1;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "scale-row";
+          var sample = isHeading || s.cls === "display" ? headText : bodyText;
+          btn.innerHTML =
+            '<span class="s-name">' + s.name + "</span>" +
+            '<span class="s-sample"></span>' +
+            '<span class="s-size">' + fmt(px) + "px · " + fmt(px / 16, 3) + "rem</span>";
+          var sampleEl = btn.querySelector(".s-sample");
+          sampleEl.textContent = sample;
+          sampleEl.style.fontFamily = isHeading ? h.stack : b.stack;
+          if (isHeading) { sampleEl.style.fontWeight = state.weight; sampleEl.style.letterSpacing = state.tracking + "em"; }
+          sampleEl.style.fontSize = Math.min(px, 64) + "px";
+          btn.addEventListener("click", function () {
+            var rule = ".text-" + s.cls + " {\n" +
+              "  font-family: " + (isHeading ? h.stack : b.stack) + ";\n" +
+              "  font-size: " + fmt(px / 16, 3) + "rem; /* " + fmt(px) + "px */\n" +
+              (isHeading ? "  font-weight: " + state.weight + ";\n" : "") +
+              "}";
+            copyText(rule, s.name + " copied as CSS");
+          });
+          rows.appendChild(btn);
+        });
+
+        $("cssOut").textContent = buildCss();
+
+        // Pairing pressed state
+        var pBtns = $("pairGrid").children;
+        for (var i = 0; i < pBtns.length; i++) {
+          var p = PAIRINGS[i];
+          pBtns[i].setAttribute("aria-pressed", (p.heading === state.heading && p.body === state.body) ? "true" : "false");
+        }
+        // Ratio pressed state
+        var rBtns = $("ratioChips").children;
+        for (var j = 0; j < rBtns.length; j++) {
+          rBtns[j].setAttribute("aria-pressed", Math.abs(RATIOS[j].value - state.ratio) < 0.001 ? "true" : "false");
+        }
+      }
+
+      function applyPairing(idx) {
+        state.pairing = idx;
+        state.heading = PAIRINGS[idx].heading;
+        state.body = PAIRINGS[idx].body;
+        $("headingFont").value = state.heading;
+        $("bodyFont").value = state.body;
+        render();
+      }
+
+      function init() {
+        // Pairing buttons
+        var grid = $("pairGrid");
+        PAIRINGS.forEach(function (p, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pair-btn";
+          btn.setAttribute("aria-pressed", "false");
+          var aa = document.createElement("span");
+          aa.className = "aa";
+          aa.textContent = "Aa";
+          aa.style.fontFamily = fontByName(p.heading).stack;
+          var nm = document.createElement("span");
+          nm.className = "nm";
+          nm.textContent = p.name;
+          btn.appendChild(aa); btn.appendChild(nm);
+          btn.addEventListener("click", function () { applyPairing(i); });
+          grid.appendChild(btn);
+        });
+
+        // Font selects
+        [ ["headingFont", "heading"], ["bodyFont", "body"] ].forEach(function (pair) {
+          var sel = $(pair[0]);
+          FONTS.forEach(function (f) {
+            var opt = document.createElement("option");
+            opt.value = f.name; opt.textContent = f.name;
+            sel.appendChild(opt);
+          });
+          sel.addEventListener("change", function () {
+            state[pair[1]] = sel.value;
+            render();
+          });
+        });
+        $("headingFont").value = state.heading;
+        $("bodyFont").value = state.body;
+
+        $("headingWeight").addEventListener("change", function () { state.weight = this.value; render(); });
+        $("baseSize").addEventListener("input", function () { state.base = parseFloat(this.value); render(); });
+
+        var chips = $("ratioChips");
+        RATIOS.forEach(function (r) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip-btn";
+          btn.setAttribute("aria-pressed", "false");
+          btn.textContent = r.name + " " + fmt(r.value, 3).replace(/0$/, "");
+          btn.addEventListener("click", function () {
+            state.ratio = r.value;
+            $("ratioRange").value = r.value;
+            render();
+          });
+          chips.appendChild(btn);
+        });
+        $("ratioRange").addEventListener("input", function () { state.ratio = parseFloat(this.value); render(); });
+        $("lineHeight").addEventListener("input", function () { state.lh = parseFloat(this.value); render(); });
+        $("tracking").addEventListener("input", function () { state.tracking = parseFloat(this.value); render(); });
+        $("sampleHead").addEventListener("input", render);
+        $("sampleBody").addEventListener("input", render);
+
+        function doCopy() { copyText(buildCss(), "Full type scale CSS copied"); }
+        $("copyCssBtn").addEventListener("click", doCopy);
+        $("copyCssBtn2").addEventListener("click", doCopy);
+        $("shuffleBtn").addEventListener("click", function () {
+          var next = state.pairing;
+          while (next === state.pairing) next = Math.floor(Math.random() * PAIRINGS.length);
+          applyPairing(next);
+          toast(PAIRINGS[next].name + " pairing");
+        });
+
+        render();
+      }
+
+      init();
+    </script>
+  </body>
+</html>
